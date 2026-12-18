@@ -28,6 +28,19 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .custom-box{max-width:500px;margin:10px auto;background:#12122a;border:2px solid #8b5cf6;border-radius:18px;padding:22px;text-align:center}
 .custom-box input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #2a2a5a;background:#070711;color:#fff;font-size:18px;text-align:center;font-weight:bold}
 #total{color:#a3ff12;font-size:18px;font-weight:900;margin:15px 0}
+
+/* Estilos bloque de código promocional */
+.cupon-box{max-width:500px;margin:14px auto;background:#12122a;border:1px solid #2a2a5a;border-radius:16px;padding:16px;box-sizing:border-box}
+.cupon-box label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#e2e8f0;text-align:center}
+.cupon-row{display:flex;gap:8px}
+.cupon-row input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #3a3a66;background:#070711;color:#fff;text-transform:uppercase;font-size:14px;font-weight:bold;outline:none}
+.cupon-row input:focus{border-color:#a3ff12}
+.cupon-row button{padding:10px 16px;border:none;border-radius:10px;background:#a855f7;color:#fff;font-weight:900;cursor:pointer;font-size:13px}
+.cupon-row button:hover{background:#9333ea}
+.cupon-msg{font-size:12px;margin:8px 0 0;min-height:16px;text-align:center;font-weight:700}
+.cupon-msg.ok{color:#a3ff12}
+.cupon-msg.err{color:#ef4444}
+
 .sec{max-width:900px;margin:50px auto;padding:0 25px}
 .footer{background:#0f0f1e;padding:25px;text-align:center;color:#888;font-size:13px;line-height:1.5}
 .modal-fondo{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:999;justify-content:center;align-items:center;padding:15px;box-sizing:border-box}.modal-fondo.activo{display:flex}
@@ -49,21 +62,32 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 </div>
 
 <div class="grid">
-<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 100 Robux</h3><div class="price">3.500 COP</div><p style="color:#aaa;font-size:12px">Ideal para empezar</p><button class="btn btn-p" onclick="abrirCompra('100 Robux - 3.500 COP')">Comprar Ahora</button></div>
-<div class="card popular"><div class="tag">MÁS POPULAR</div><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 400 Robux</h3><div class="price">14.000 COP</div><p style="color:#aaa;font-size:12px">El favorito de todos</p><button class="btn btn-g" onclick="abrirCompra('400 Robux - 14.000 COP')">Comprar Ahora</button></div>
-<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 800 Robux</h3><div class="price">28.000 COP</div><p style="color:#aaa;font-size:12px">Pack Pro Gamer</p><button class="btn btn-p" onclick="abrirCompra('800 Robux - 28.000 COP')">Comprar Ahora</button></div>
-<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 1.000 Robux</h3><div class="price">35.000 COP</div><p style="color:#aaa;font-size:12px">Pack Gamer Premium</p><button class="btn btn-p" onclick="abrirCompra('1000 Robux - 35.000 COP')">Comprar Ahora</button></div>
-<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 1.700 Robux</h3><div class="price">59.500 COP</div><p style="color:#aaa;font-size:12px">Pack Élite</p><button class="btn btn-p" onclick="abrirCompra('1700 Robux - 59.500 COP')">Comprar Ahora</button></div>
-<div class="card" style="border:1.5px solid #a3ff12"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 3.000 Robux</h3><div class="price">105.000 COP</div><p style="color:#a3ff12;font-size:12px;font-weight:bold">🔥 Pack Baller - El más vendido</p><button class="btn btn-g" onclick="abrirCompra('3000 Robux - 105.000 COP')">Comprar Ahora</button></div>
+<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 100 Robux</h3><div class="price">3.500 COP</div><p style="color:#aaa;font-size:12px">Ideal para empezar</p><button class="btn btn-p" onclick="abrirCompra('100 Robux', 3500)">Comprar Ahora</button></div>
+<div class="card popular"><div class="tag">MÁS POPULAR</div><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 400 Robux</h3><div class="price">14.000 COP</div><p style="color:#aaa;font-size:12px">El favorito de todos</p><button class="btn btn-g" onclick="abrirCompra('400 Robux', 14000)">Comprar Ahora</button></div>
+<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 800 Robux</h3><div class="price">28.000 COP</div><p style="color:#aaa;font-size:12px">Pack Pro Gamer</p><button class="btn btn-p" onclick="abrirCompra('800 Robux', 28000)">Comprar Ahora</button></div>
+<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 1.000 Robux</h3><div class="price">35.000 COP</div><p style="color:#aaa;font-size:12px">Pack Gamer Premium</p><button class="btn btn-p" onclick="abrirCompra('1.000 Robux', 35000)">Comprar Ahora</button></div>
+<div class="card"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 1.700 Robux</h3><div class="price">59.500 COP</div><p style="color:#aaa;font-size:12px">Pack Élite</p><button class="btn btn-p" onclick="abrirCompra('1.700 Robux', 59500)">Comprar Ahora</button></div>
+<div class="card" style="border:1.5px solid #a3ff12"><h3 class="robux-title"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Robux_2019_Logo_gold.svg"> 3.000 Robux</h3><div class="price">105.000 COP</div><p style="color:#a3ff12;font-size:12px;font-weight:bold">🔥 Pack Baller - El más vendido</p><button class="btn btn-g" onclick="abrirCompra('3.000 Robux', 105000)">Comprar Ahora</button></div>
 </div>
 
 <div style="padding:0 25px">
 <div class="custom-box"><h3>¿Cuántos Robux quieres?</h3><input type="number" id="cantidad" placeholder="Ej: 550"><p id="total">Escribe cuántos Robux quieres</p><button class="btn btn-g" onclick="comprarCustom()">Comprar</button></div>
+
+<!-- Bloque de Código Promocional -->
+<div class="cupon-box">
+  <label for="inputCupon">¿Tienes un código de descuento?</label>
+  <div class="cupon-row">
+    <input type="text" id="inputCupon" placeholder="Ej: NEXUSNEW" />
+    <button type="button" onclick="aplicarCupon()">Aplicar</button>
+  </div>
+  <p id="mensajeCupon" class="cupon-msg"></p>
+</div>
+
 <div class="paybar"><p>Métodos de pago Colombia/Global</p><span class="pill p-nequi">💜 Nequi</span><span class="pill p-bre">💛 Bre-B</span><span class="pill p-davi">❤️ Daviplata</span><span class="pill p-binance">🟡 Binance Pay</span><span class="pill p-usdt">💵 USDT</span><span class="pill p-ltc">🔵 LTC</span></div>
 </div>
 
 <div class="sec">
-<div style="background:#a3ff1215;border:1.5px solid #a3ff12;border-radius:14px;padding:16px;margin-bottom:18px;"><h3 style="margin:0 0 6px 0;color:#a3ff12;font-size:15px;">⚠️ ¿Por qué debo unirme a los grupos?</h3><p style="margin:0;color:#ccc;font-size:13px;line-height:1.5;">Por <b>reglamento oficial de Roblox</b>, Roblox exige un tiempo mínimo de permanencia en el grupo (normalmente 14 días) para habilitar el envío de Robux desde fondos de grupo; si te acabas de unir, tu pedido quedará en fila y se enviará en cuanto Roblox habilite tu cuenta.</p></div>
+<div style="background:#a3ff1215;border:1.5px solid #a3ff12;border-radius:14px;padding:16px;margin-bottom:18px;"><h3 style="margin:0 0 6px 0;color:#a3ff12;font-size:15px;">⚠️ ¿Por qué debo unirme a los grupos?</h3><p style="margin:0;color:#ccc;font-size:13px;line-height:1.5;">Por <b>reglamento oficial de Roblox</b>, ten en cuenta que Roblox exige un tiempo mínimo de permanencia en el grupo (normalmente 14 días) para habilitar el envío de Robux desde fondos de grupo; si te acabas de unir, tu pedido quedará en fila y se enviará en cuanto Roblox habilite tu cuenta.</p></div>
 <h2 style="color:#a3ff12">🔥 Grupos Oficiales - Únete a los 2</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
 <div class="card"><h3>SantiGamerJr Followers</h3><p style="color:#888;font-size:12px">Grupo Principal - Requerido</p><a href="https://www.roblox.com/es/communities/6209297/SantiGamerJr-Followers#!/about" target="_blank" style="background:#12122a;border:1px solid #8b5cf6;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:900;display:inline-block;margin-top:8px">Unirse al Grupo</a></div>
@@ -116,24 +140,189 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 
 <script>
 const CUENTAS={"Nequi":"💜 NEQUI\nNúmero: 3227881926\nNombre: Kei - Rin\n\nValor: ","Bre-B":"💛 BRE-B\nNumero: 3227881926\nNombre: Kei - Rin\n\nValor: ","Daviplata":"❤️ DAVIPLATA\nNúmero: 3227881926\nNombre: Kei - Rin\n\nValor: ","Binance Pay":"🟡 BINANCE PAY\nID: 1032112586\nNombre: Shanti Vega\n\nValor: ","USDT":"💵 USDT - Red BEP20\nDirección: 0xe0affea0f32595b54968a1e3ed0752fd2fb3dda4\nRed: BEP20\n\nValor: ","LTC":"🔵 LTC\nDirección: LaHEYP3gfAg1KBGtP7s7WuQK92npLxvDmc\nRed: LTC\n\nValor: "};
-let paqueteActual="",metodoActual="",cuentaTexto="",mensajeFinal="";
-function abrirCompra(p){paqueteActual=p;document.getElementById('modalInfo').innerText=p;document.getElementById('paso1').style.display='block';document.getElementById('paso2').style.display='none';document.getElementById('paso3').style.display='none';document.getElementById('usernameRoblox').value='';document.getElementById('cuentaDetalle').style.display='none';document.getElementById('modalRobux').classList.add('activo');}
-function cerrarModal(){document.getElementById('modalRobux').classList.remove('activo');}
-function irPaso2(){let user=document.getElementById('usernameRoblox').value.trim();if(!user){alert('Escribe tu username de Roblox');return;}document.getElementById('resumenCompra').innerText=paqueteActual+" | User: "+user;document.getElementById('paso1').style.display='none';document.getElementById('paso2').style.display='block';document.getElementById('paso3').style.display='none';}
-function selMetodo(m, el){metodoActual=m;document.querySelectorAll('.metodo').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');cuentaTexto=CUENTAS[m]+paqueteActual+"\nUser: "+document.getElementById('usernameRoblox').value;document.getElementById('textoCuenta').innerText=cuentaTexto;document.getElementById('cuentaDetalle').style.display='block';}
-function copiarCuenta(){navigator.clipboard.writeText(cuentaTexto).then(()=>alert('Copiado ✅'))}
-function irPaso3(){let user=document.getElementById('usernameRoblox').value.trim();mensajeFinal=`Hola @santiagorbxshop! Ya pagué ✅\n\n📦 ${paqueteActual}\n👤 User: ${user}\n💳 Método: ${metodoActual}\n\nAdjunto comprobante.`;document.getElementById('resumenFinal').innerText=mensajeFinal;navigator.clipboard.writeText(mensajeFinal);document.getElementById('paso1').style.display='none';document.getElementById('paso2').style.display='none';document.getElementById('paso3').style.display='block';}
-document.getElementById('btnEnviarIG').addEventListener('click',()=>{navigator.clipboard.writeText(mensajeFinal).then(()=>{window.open('https://ig.me/m/santiagorbxshop','_blank');});});
-function comprarCustom(){let cant=parseInt(document.getElementById('cantidad').value)||0;if(cant<100){alert('Mínimo 100 Robux');return;}let total=Math.round(cant/100*3500);abrirCompra(cant.toLocaleString('es-CO')+" Robux - "+total.toLocaleString('es-CO')+" COP");}
-document.getElementById('cantidad').addEventListener('input',()=>{let cant=parseInt(document.getElementById('cantidad').value)||0;let total=Math.round(cant/100*3500);let txt=document.getElementById('total');if(!cant)txt.innerText="Escribe cuántos Robux quieres";else if(cant<100)txt.innerText="Mínimo 100 Robux";else txt.innerText="Total: "+total.toLocaleString('es-CO')+" COP por "+cant.toLocaleString('es-CO')+" Robux";});
-function mostrarToast(){let bases=[100,400,800,1000,1700,3000];let c=bases[Math.floor(Math.random()*bases.length)];let t=["hace 2 min","hace 7 min","hace 13 min","hace 26 min","hace 41 min"][Math.floor(Math.random()*5)];document.getElementById('toastName').innerText=`Alguien compró ${c.toLocaleString('es-CO')} Robux ${t}`;let toast=document.getElementById('toast');toast.style.display='flex';setTimeout(()=>toast.style.display='none',4000);}setTimeout(mostrarToast,3000);setInterval(mostrarToast,12000);
+
+// Configura aquí tus códigos activos (sin límite de usos ni mínimo de Robux)
+const CUPONES = {
+  "NEXUSNEW": {
+    descuento: 0.05, // 5% en cualquier compra
+    inicio: "2026-12-18T00:00:00-05:00", // hora Colombia
+    expira: "2026-12-19T23:59:59-05:00"  // hora Colombia
+  }
+};
+
+let descuentoActivo = 0;
+let cuponAplicado = "";
+let paqueteActual = "";
+let metodoActual = "";
+let cuentaTexto = "";
+let mensajeFinal = "";
+
+function calcularTotalConDescuento(totalCop){
+  return Math.round(totalCop * (1 - descuentoActivo));
+}
+
+function formatearCop(valor){
+  return valor.toLocaleString('es-CO') + " COP";
+}
+
+function aplicarCupon(){
+  const input = document.getElementById("inputCupon");
+  const msg = document.getElementById("mensajeCupon");
+  const codigo = input.value.trim().toUpperCase();
+
+  if(!codigo){
+    descuentoActivo = 0;
+    cuponAplicado = "";
+    msg.className = "cupon-msg err";
+    msg.textContent = "Escribe un código primero.";
+    actualizarTotalCustom();
+    return;
+  }
+
+  const data = CUPONES[codigo];
+  if(!data){
+    descuentoActivo = 0;
+    cuponAplicado = "";
+    msg.className = "cupon-msg err";
+    msg.textContent = "Código no válido.";
+    actualizarTotalCustom();
+    return;
+  }
+
+  const ahora = new Date();
+  if(data.inicio && ahora < new Date(data.inicio)){
+    descuentoActivo = 0;
+    cuponAplicado = "";
+    msg.className = "cupon-msg err";
+    msg.textContent = "Este código aún no está activo (inicia el 18 de diciembre).";
+    actualizarTotalCustom();
+    return;
+  }
+
+  if(data.expira && ahora > new Date(data.expira)){
+    descuentoActivo = 0;
+    cuponAplicado = "";
+    msg.className = "cupon-msg err";
+    msg.textContent = "Este código ya expiró.";
+    actualizarTotalCustom();
+    return;
+  }
+
+  descuentoActivo = data.descuento;
+  cuponAplicado = codigo;
+  msg.className = "cupon-msg ok";
+  msg.textContent = `¡Código ${codigo} aplicado! ${Math.round(data.descuento * 100)}% de descuento en cualquier compra.`;
+  actualizarTotalCustom();
+}
+
+function abrirCompra(robuxLabel, precioBase){
+  const precioFinal = calcularTotalConDescuento(precioBase);
+  paqueteActual = robuxLabel + " - " + formatearCop(precioFinal) + (cuponAplicado ? ` (Dto. ${cuponAplicado})` : "");
+
+  document.getElementById('modalInfo').innerText = paqueteActual;
+  document.getElementById('paso1').style.display = 'block';
+  document.getElementById('paso2').style.display = 'none';
+  document.getElementById('paso3').style.display = 'none';
+  document.getElementById('usernameRoblox').value = '';
+  document.querySelectorAll('.metodo').forEach(x => x.classList.remove('sel'));
+  metodoActual = "";
+  document.getElementById('cuentaDetalle').style.display = 'none';
+  document.getElementById('modalRobux').classList.add('activo');
+}
+
+function cerrarModal(){
+  document.getElementById('modalRobux').classList.remove('activo');
+}
+
+function irPaso2(){
+  let user = document.getElementById('usernameRoblox').value.trim();
+  if(!user){
+    alert('Escribe tu username de Roblox');
+    return;
+  }
+  document.getElementById('resumenCompra').innerText = paqueteActual + " | User: " + user;
+  document.getElementById('paso1').style.display = 'none';
+  document.getElementById('paso2').style.display = 'block';
+  document.getElementById('paso3').style.display = 'none';
+}
+
+function selMetodo(m, el){
+  metodoActual = m;
+  document.querySelectorAll('.metodo').forEach(x => x.classList.remove('sel'));
+  el.classList.add('sel');
+  cuentaTexto = CUENTAS[m] + paqueteActual + "\nUser: " + document.getElementById('usernameRoblox').value.trim();
+  document.getElementById('textoCuenta').innerText = cuentaTexto;
+  document.getElementById('cuentaDetalle').style.display = 'block';
+}
+
+function copiarCuenta(){
+  navigator.clipboard.writeText(cuentaTexto).then(() => alert('Copiado ✅'));
+}
+
+function irPaso3(){
+  let user = document.getElementById('usernameRoblox').value.trim();
+  let lineaCupon = cuponAplicado ? `\n🎟️ Código: ${cuponAplicado} (-${Math.round(descuentoActivo * 100)}%)` : "";
+  mensajeFinal = `Hola @santiagorbxshop! Ya pagué ✅\n\n📦 ${paqueteActual}${lineaCupon}\n👤 User: ${user}\n💳 Método: ${metodoActual}\n\nAdjunto comprobante.`;
+  document.getElementById('resumenFinal').innerText = mensajeFinal;
+  navigator.clipboard.writeText(mensajeFinal);
+  document.getElementById('paso1').style.display = 'none';
+  document.getElementById('paso2').style.display = 'none';
+  document.getElementById('paso3').style.display = 'block';
+}
+
+document.getElementById('btnEnviarIG').addEventListener('click', () => {
+  navigator.clipboard.writeText(mensajeFinal).then(() => {
+    window.open('https://ig.me/m/santiagorbxshop', '_blank');
+  });
+});
+
+function actualizarTotalCustom(){
+  let cant = parseInt(document.getElementById('cantidad').value) || 0;
+  let totalBase = Math.round(cant / 100 * 3500);
+  let totalFinal = calcularTotalConDescuento(totalBase);
+  let txt = document.getElementById('total');
+
+  if(!cant){
+    txt.innerText = "Escribe cuántos Robux quieres";
+  } else if(cant < 100){
+    txt.innerText = "Mínimo 100 Robux";
+  } else if(descuentoActivo > 0){
+    txt.innerText = `Total: ${totalFinal.toLocaleString('es-CO')} COP (antes ${totalBase.toLocaleString('es-CO')} COP) por ${cant.toLocaleString('es-CO')} Robux`;
+  } else {
+    txt.innerText = `Total: ${totalBase.toLocaleString('es-CO')} COP por ${cant.toLocaleString('es-CO')} Robux`;
+  }
+}
+
+function comprarCustom(){
+  let cant = parseInt(document.getElementById('cantidad').value) || 0;
+  if(cant < 100){
+    alert('Mínimo 100 Robux');
+    return;
+  }
+  let totalBase = Math.round(cant / 100 * 3500);
+  abrirCompra(cant.toLocaleString('es-CO') + " Robux", totalBase);
+}
+
+document.getElementById('cantidad').addEventListener('input', actualizarTotalCustom);
+
+function mostrarToast(){
+  let bases = [100, 400, 800, 1000, 1700, 3000];
+  let c = bases[Math.floor(Math.random() * bases.length)];
+  let t = ["hace 2 min", "hace 7 min", "hace 13 min", "hace 26 min", "hace 41 min"][Math.floor(Math.random() * 5)];
+  document.getElementById('toastName').innerText = `Alguien compró ${c.toLocaleString('es-CO')} Robux ${t}`;
+  let toast = document.getElementById('toast');
+  toast.style.display = 'flex';
+  setTimeout(() => toast.style.display = 'none', 4000);
+}
+setTimeout(mostrarToast, 3000);
+setInterval(mostrarToast, 12000);
 
 // === STOCK 7 DÍAS + PERSISTENTE + PROPORCIONAL ===
 const STOCKS_SEMANA = [18450, 100000, 43000, 78200, 24500, 89000, 35000];
 function getStockDelDia(){
   let ahora = new Date();
-  let inicioAnio = new Date(ahora.getFullYear(),0,0);
-  let diaDelAnio = Math.floor((ahora - inicioAnio)/86400000);
+  let inicioAnio = new Date(ahora.getFullYear(), 0, 0);
+  let diaDelAnio = Math.floor((ahora - inicioAnio) / 86400000);
   let indice = diaDelAnio % STOCKS_SEMANA.length;
   return STOCKS_SEMANA[indice];
 }
@@ -143,31 +332,31 @@ let stockDelDia = getStockDelDia();
 let stockGuardado = localStorage.getItem('nexusblox_stock');
 let stockActual;
 
-if(fechaGuardada!== hoyStr){
+if(fechaGuardada !== hoyStr){
   stockActual = stockDelDia;
   localStorage.setItem('nexusblox_fecha', hoyStr);
   localStorage.setItem('nexusblox_stock', stockActual);
 } else {
-  stockActual = stockGuardado? parseInt(stockGuardado) : stockDelDia;
+  stockActual = stockGuardado ? parseInt(stockGuardado) : stockDelDia;
   if(stockActual > stockDelDia) stockActual = stockDelDia;
 }
 
 function updateStock(){
-  let el=document.getElementById('stockText');
-  if(el) el.innerText=`Quedan ${stockActual.toLocaleString('es-CO')} Robux disponibles hoy - ¡Se agotan rápido!`;
+  let el = document.getElementById('stockText');
+  if(el) el.innerText = `Quedan ${stockActual.toLocaleString('es-CO')} Robux disponibles hoy - ¡Se agotan rápido!`;
   localStorage.setItem('nexusblox_stock', stockActual);
 }
 updateStock();
 
-setInterval(()=>{
+setInterval(() => {
   let bajada;
-  if(stockActual > 80000) bajada = Math.floor(Math.random()*700+500); // 500-1200
-  else if(stockActual > 40000) bajada = Math.floor(Math.random()*350+250); // 250-600
-  else bajada = Math.floor(Math.random()*220+80); // 80-300
+  if(stockActual > 80000) bajada = Math.floor(Math.random() * 700 + 500);
+  else if(stockActual > 40000) bajada = Math.floor(Math.random() * 350 + 250);
+  else bajada = Math.floor(Math.random() * 220 + 80);
 
-  stockActual=Math.max(1200, stockActual - bajada);
+  stockActual = Math.max(1200, stockActual - bajada);
   updateStock();
-},45000);
+}, 45000);
 </script>
 </body>
 </html>
